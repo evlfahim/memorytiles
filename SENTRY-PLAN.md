@@ -36,4 +36,4 @@ Keep src/core pure (no DOM): export createGame, step, toggleDoor, revealCue, and
 - [x] 8. Add level progression and a win/lose state; verify with npm test -- --run
 - [x] 9. Add accessibility and keyboard controls (arrows, space, u); verify with npm run dev
 - [x] 10. Add a small README and plugin entry point: npm run build
-- [ ] 11. Write README with how to run locally, how to test, and how to wrap src/core as an ESM plugin; verify with npm run build
+- [x] 11. Write README with how to run locally, how to test, and how to wrap src/core as an ESM plugin; verify with npm run build
