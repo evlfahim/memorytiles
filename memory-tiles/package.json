@@ -13,5 +13,11 @@
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
-  }
+  },
+  "exports": {
+    ".": "./src/core/index.ts",
+    "./core": "./src/core/index.ts"
+  },
+  "main": "./src/core/index.ts",
+  "types": "./src/core/index.ts"
 }
