@@ -1,0 +1,1 @@
+- 2026-12-04 03:19 Step 1 done: Scaffolded memory-tiles via npm create vite@latest (vanilla-ts), installed deps and vitest. Project at memory-tiles/ with vite, typescript, vitest.
