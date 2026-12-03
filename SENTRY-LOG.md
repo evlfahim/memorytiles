@@ -1,1 +1,3 @@
 - 2026-12-04 03:19 Step 1 done: Scaffolded memory-tiles via npm create vite@latest (vanilla-ts), installed deps and vitest. Project at memory-tiles/ with vite, typescript, vitest.
+- 2026-12-04 03:19 Step 2 done: Added vitest.config.ts (node env, includes src/**/*.test.ts and test/**/*.test.ts), a smoke test at test/smoke.test.ts, and a "test": "vitest" script. npm test -- --run passes (1 test).
+- 2026-12-04 03:21 Step 3 done: Added src/core/types.ts (Vec2, Cue, Door, Level, GameState) and src/core/levels.ts (mulberry32 PRNG, hashSeed, generateLevel with deterministic seeded walls/doors/cues, levelDims/levelDoorCount/levelCueCount, doorAt/cueAt/isWall/inBounds). Added test/levels.test.ts (7 tests). npm test -- --run passes (8 tests).
