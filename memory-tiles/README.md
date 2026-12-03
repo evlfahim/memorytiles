@@ -2,7 +2,30 @@
 
 A browser tile-matching runner where recalling memory cues reveals hidden doors and reroutes the path — memory is the mechanic, not a cosmetic score.
 
-## How to run locally
+![Desktop screenshot](../docs/screenshots/desktop.png)
+
+![Mobile screenshot](../docs/screenshots/mobile.png)
+
+## Why it is better than the alternatives
+
+| Alternative | Limitation | MemoryTiles |
+| --- | --- | --- |
+| Generic reflex runners | Only test reflexes | Recall decides the route — cues reveal doors and reroute the path |
+| Tile-map viewers | Show paths but memory doesn't change the level | Memory cues toggle doors and reroute the path mid-run |
+| GPU/tile-memory tools | Optimize data movement | Applies explicit tile-level state to gameplay |
+
+## Features
+
+- Grid-based tile map with a visible player path and hidden doors
+- Memory cues (icons, colors, visual markers) that reveal door states
+- Doors toggle open/closed based on remembered cues and reroute the path
+- Levels with increasing grid size, cue density, and door count
+- Score, streak, and mistake tracking with a replayable run
+- Undo/reset and localStorage best-score persistence
+- Deterministic seeded level generation for reproducible tests
+- Pure core logic separated from rendering for plugin reuse
+
+## Install and run
 
 ```bash
 cd memory-tiles
@@ -12,13 +35,13 @@ npm run dev
 
 Then open the printed local URL (default http://localhost:5173).
 
-## How to test
+## Tests
 
 ```bash
 npm test -- --run
 ```
 
-## How to build
+## Build
 
 ```bash
 npm run build
@@ -52,6 +75,8 @@ import {
 ```
 
 (or directly from `src/core/index.ts`). The browser app in `src/main.ts` is a thin UI shell over this core, so the same core can be wrapped as a Sentry-workshop browser plugin or embedded widget.
+
+> Note: `exports`/`main`/`types` point at the TypeScript source (`./src/core/index.ts`). Bundler consumers (Vite, webpack, esbuild) handle this directly; plain Node needs a TS loader (e.g. `tsx`, `ts-node`, or a build step).
 
 ### API sketch
 
