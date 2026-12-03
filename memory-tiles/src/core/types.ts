@@ -43,4 +43,6 @@ export interface GameState {
   streak: number
   bestStreak: number
   status: 'playing' | 'won' | 'lost'
+  /** Snapshots of prior states (oldest first), each with history: []. */
+  history: GameState[]
 }

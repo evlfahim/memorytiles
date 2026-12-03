@@ -64,3 +64,5 @@ body {
 .cue.hidden { background: #4b5563; color: #d1d5db; }
 .player { position: absolute; font-size: 18px; color: var(--accent); text-shadow: 0 0 6px var(--accent); }
 .legend { color: var(--muted); font-size: 13px; }
+
+.best-line { text-align: center; font-weight: 600; color: var(--accent, #7c3aed); margin: 0 0 12px; }

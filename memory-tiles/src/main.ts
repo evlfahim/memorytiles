@@ -1,5 +1,4 @@
-import { generateLevel } from './core/levels'
-import { createGame, step } from './core/game'
+import { createGame, generateLevel, step, undo, reset, saveBestScore, loadBestScore } from './core/index'
 import type { Direction } from './core/game'
 import { renderAll } from './ui/render'
 
@@ -7,6 +6,11 @@ const app = document.querySelector<HTMLDivElement>('#app')!
 
 let levelNum = 1
 let state = createGame(generateLevel(levelNum))
+let best = loadBestScore(typeof localStorage !== 'undefined' ? localStorage : null)
+
+function persistBest() {
+  best = saveBestScore(typeof localStorage !== 'undefined' ? localStorage : null, state.score)
+}
 
 function render() {
   app.innerHTML = ''
@@ -35,9 +39,25 @@ function render() {
     state = createGame(generateLevel(levelNum))
     render()
   })
-  controls.append(newBtn, nextBtn)
+  const undoBtn = document.createElement('button')
+  undoBtn.textContent = 'Undo (u)'
+  undoBtn.addEventListener('click', () => {
+    state = undo(state)
+    render()
+  })
+  const resetBtn = document.createElement('button')
+  resetBtn.textContent = 'Reset (r)'
+  resetBtn.addEventListener('click', () => {
+    state = reset(state)
+    render()
+  })
+  controls.append(newBtn, nextBtn, undoBtn, resetBtn)
 
-  app.append(header, controls, renderAll(state))
+  const bestLine = document.createElement('div')
+  bestLine.className = 'best-line'
+  bestLine.textContent = `Best score: ${best}`
+
+  app.append(header, controls, bestLine, renderAll(state))
 }
 
 const keyDir: Record<string, Direction> = {
@@ -50,11 +70,17 @@ document.addEventListener('keydown', (e) => {
   if (dir) {
     e.preventDefault()
     state = step(state, dir)
+    persistBest()
+    render()
+    return
+  }
+  if (e.key === 'u' || e.key === 'U') {
+    state = undo(state)
     render()
     return
   }
   if (e.key === 'r' || e.key === 'R') {
-    state = createGame(generateLevel(levelNum))
+    state = reset(state)
     render()
   }
 })
