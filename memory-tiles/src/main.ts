@@ -1,4 +1,4 @@
-import { createGame, generateLevel, step, undo, reset, saveBestScore, loadBestScore } from './core/index'
+import { createGame, generateLevel, step, undo, reset, nextLevel, saveBestScore, loadBestScore } from './core/index'
 import type { Direction } from './core/game'
 import { renderAll } from './ui/render'
 
@@ -33,10 +33,10 @@ function render() {
     render()
   })
   const nextBtn = document.createElement('button')
-  nextBtn.textContent = 'Next level'
+  nextBtn.textContent = state.status === 'won' || state.status === 'lost' ? 'Next level ▶' : 'Next level'
   nextBtn.addEventListener('click', () => {
-    levelNum += 1
-    state = createGame(generateLevel(levelNum))
+    state = nextLevel(state)
+    levelNum = state.level.level
     render()
   })
   const undoBtn = document.createElement('button')
@@ -81,6 +81,13 @@ document.addEventListener('keydown', (e) => {
   }
   if (e.key === 'r' || e.key === 'R') {
     state = reset(state)
+    render()
+    return
+  }
+  if ((e.key === 'n' || e.key === 'N') && (state.status === 'won' || state.status === 'lost')) {
+    state = nextLevel(state)
+    levelNum = state.level.level
+    persistBest()
     render()
   }
 })

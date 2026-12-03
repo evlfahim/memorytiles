@@ -1,5 +1,5 @@
 import type { Cue, Door, GameState, Level, Vec2 } from './types'
-import { cueAt, doorAt, inBounds, isWall } from './levels'
+import { cueAt, doorAt, inBounds, isWall, generateLevel } from './levels'
 
 export type Direction = 'up' | 'down' | 'left' | 'right'
 
@@ -9,6 +9,8 @@ const DIRS: Record<Direction, Vec2> = {
   left: { x: -1, y: 0 },
   right: { x: 1, y: 0 },
 }
+
+export const MAX_MISTAKES = 10
 
 export function createGame(level: Level): GameState {
   return {
@@ -94,6 +96,7 @@ export function step(state: GameState, dir: Direction): GameState {
   if (!inBounds(target, lvl) || isWall(lvl, target)) {
     next.mistakes += 1
     next.streak = 0
+    if (next.mistakes >= MAX_MISTAKES) next.status = 'lost'
     return pushHistory(next, state)
   }
 
@@ -101,6 +104,7 @@ export function step(state: GameState, dir: Direction): GameState {
   if (door && !door.open) {
     next.mistakes += 1
     next.streak = 0
+    if (next.mistakes >= MAX_MISTAKES) next.status = 'lost'
     return pushHistory(next, state)
   }
 
@@ -124,6 +128,7 @@ export function step(state: GameState, dir: Direction): GameState {
     next.status = 'won'
     next.score += 100 + next.streak * 5
   }
+  if (next.status === 'playing' && next.mistakes >= MAX_MISTAKES) next.status = 'lost'
   return pushHistory(next, state)
 }
 
@@ -191,4 +196,9 @@ export function saveBestScore(storage: StorageLike | null | undefined, score: nu
     try { storage.setItem(key, String(next)) } catch { /* ignore */ }
   }
   return next
+}
+
+/** Advance to the next level (fresh run). */
+export function nextLevel(state: GameState): GameState {
+  return createGame(generateLevel(state.level.level + 1))
 }
