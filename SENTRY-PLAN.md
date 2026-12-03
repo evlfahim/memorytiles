@@ -40,4 +40,4 @@ Keep src/core pure (no DOM): export createGame, step, toggleDoor, revealCue, and
 - [x] 12. Fix main.ts announcement fall-through so blocked moves always announce 'Blocked' regardless of move count
 - [x] 13. Make 'New run' persist/refresh best score and clear the announcement line
 - [x] 14. Call persistBest() on keyboard 'u'/'r'/'n' handlers, not just arrows
-- [ ] 15. Announce/log silent cue reveals on step in the UI and document undo-after-finish behavior in the README
+- [x] 15. Announce/log silent cue reveals on step in the UI and document undo-after-finish behavior in the README

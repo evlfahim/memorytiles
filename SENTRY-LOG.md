@@ -15,3 +15,4 @@
 - 2026-12-04 03:34 Reviewer: 7/10. Solid, tested, deterministic core with a thin UI, but several announcement/persistence gaps and undocumented silent-reveal behavior keep it from a clean recommendation.
 - 2026-12-04 03:35 Step 12 done: Fixed main.ts announcement fall-through: blocked moves now announce 'Blocked' whenever the move count didn't increase (regardless of prior moves), instead of only when moves===0. Verified with npm test -- --run (32/32 pass) and npm run build (tsc+vite pass).
 - 2026-12-04 03:35 Step 13 done: New run button now calls persistBest() (saving current score before reset) and clears the announcement line (announce('')) before re-rendering. Tests 32/32 pass, build passes.
+- 2026-12-04 03:36 Step 14 done: Step 14 done: keyboard 'u'/'r' handlers now call persistBest() (and the Undo/Reset buttons too); 'n' already persisted. Verified: npm test -- --run 32/32 pass, npm run build passes.

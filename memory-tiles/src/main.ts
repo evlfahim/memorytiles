@@ -107,12 +107,15 @@ document.addEventListener('keydown', (e) => {
   if (dir) {
     e.preventDefault()
     const movesBefore = state.moves
+    const revealedBefore = new Set(state.level.cues.filter(c => c.revealed).map(c => c.id))
     state = step(state, dir)
     persistBest()
-    if (state.status === 'won') announce('Level complete!')
-    else if (state.status === 'lost') announce('Lost')
+    const newlyRevealed = state.level.cues.filter(c => c.revealed && !revealedBefore.has(c.id))
+    const cueNote = newlyRevealed.length ? ` · Cue ${newlyRevealed.map(c => c.tag).join(', ')} revealed` : ''
+    if (state.status === 'won') announce(`Level complete!${cueNote}`)
+    else if (state.status === 'lost') announce(`Lost${cueNote}`)
     else if (state.moves === movesBefore) announce('Blocked')
-    else announce(`Moved ${dir}`)
+    else announce(`Moved ${dir}${cueNote}`)
     render()
     return
   }

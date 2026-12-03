@@ -32,6 +32,14 @@ npm run build
 
 Reach the goal tile. Blocked moves and missed cues cost mistakes; 10 mistakes lose the run.
 
+### Silent cue reveals
+
+Stepping onto a tile with a hidden cue reveals it automatically (and opens matching doors). The announcement line reports this (e.g. "Moved right · Cue alpha revealed") so the reveal is not silent.
+
+### Undo after finish
+
+`undo()` does not check the run status: undoing after a win/loss reverts the finished run back to `playing` (the previous snapshot is restored). This is intentional — you can step back and keep playing — but the UI does not add a special message; the announcement line is left unchanged. Use Reset or New run to start fresh.
+
 ## Plugin entry point (src/core)
 
 The game logic is pure TypeScript with no DOM dependencies. It is exported as an ESM module from `src/core/index.ts`:
