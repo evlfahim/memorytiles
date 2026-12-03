@@ -59,10 +59,13 @@ export function renderGrid(state: GameState): HTMLElement {
       if (isCurrent) {
         const p = document.createElement('div')
         p.className = 'player'
+        p.setAttribute('aria-hidden', 'true')
         p.textContent = '●'
         cell.appendChild(p)
       }
-      cell.setAttribute('aria-label', `${isStart ? 'start' : isGoal ? 'goal' : wallSet.has(key) ? 'wall' : 'floor'}${door ? ' door' : ''}${cue ? ' cue' : ''}`)
+      const cueLabel = cue ? (cue.revealed ? `cue ${cue.tag} revealed` : 'hidden cue') : ''
+      const doorLabel = door ? `door ${door.tag} ${door.open ? 'open' : 'closed'}` : ''
+      cell.setAttribute('aria-label', [isStart ? 'start' : isGoal ? 'goal' : wallSet.has(key) ? 'wall' : 'floor', doorLabel, cueLabel, isCurrent ? 'player here' : ''].filter(Boolean).join(', '))
       grid.appendChild(cell)
     }
   }
@@ -90,6 +93,8 @@ export function renderHud(state: GameState): HTMLElement {
   }
   const status = document.createElement('div')
   status.className = `status ${state.status}`
+  status.setAttribute('role', 'status')
+  status.setAttribute('aria-live', 'polite')
   status.textContent = state.status === 'won' ? '🎉 Level complete!' : state.status === 'lost' ? 'Lost' : 'Playing'
   hud.appendChild(status)
   return hud

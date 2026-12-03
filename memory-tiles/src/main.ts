@@ -1,4 +1,4 @@
-import { createGame, generateLevel, step, undo, reset, nextLevel, saveBestScore, loadBestScore } from './core/index'
+import { createGame, generateLevel, step, undo, reset, nextLevel, saveBestScore, loadBestScore, revealCue, toggleDoor, cueAt, doorAt } from './core/index'
 import type { Direction } from './core/game'
 import { renderAll } from './ui/render'
 
@@ -7,6 +7,13 @@ const app = document.querySelector<HTMLDivElement>('#app')!
 let levelNum = 1
 let state = createGame(generateLevel(levelNum))
 let best = loadBestScore(typeof localStorage !== 'undefined' ? localStorage : null)
+let announcement = ''
+
+function announce(msg: string) {
+  announcement = msg
+  const el = document.querySelector<HTMLDivElement>('#announce')
+  if (el) el.textContent = msg
+}
 
 function persistBest() {
   best = saveBestScore(typeof localStorage !== 'undefined' ? localStorage : null, state.score)
@@ -57,7 +64,33 @@ function render() {
   bestLine.className = 'best-line'
   bestLine.textContent = `Best score: ${best}`
 
-  app.append(header, controls, bestLine, renderAll(state))
+  const announceEl = document.createElement('div')
+  announceEl.id = 'announce'
+  announceEl.className = 'sr-only'
+  announceEl.setAttribute('role', 'status')
+  announceEl.setAttribute('aria-live', 'polite')
+  announceEl.textContent = announcement
+
+  app.append(header, controls, bestLine, renderAll(state), announceEl)
+}
+
+function recallAction() {
+  if (state.status !== 'playing') return
+  const cue = cueAt(state.level, state.current)
+  if (cue && !cue.revealed) {
+    state = revealCue(state, cue.id)
+    announce(`Cue ${cue.tag} revealed`)
+    render()
+    return
+  }
+  const door = doorAt(state.level, state.current)
+  if (door) {
+    state = toggleDoor(state, door.id)
+    announce(`Door ${door.tag} ${door.open ? 'closed' : 'opened'}`)
+    render()
+    return
+  }
+  announce('Nothing to recall here')
 }
 
 const keyDir: Record<string, Direction> = {
@@ -71,7 +104,16 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault()
     state = step(state, dir)
     persistBest()
+    if (state.status === 'won') announce('Level complete!')
+    else if (state.status === 'lost') announce('Lost')
+    else if (state.mistakes > 0 && state.moves === 0) announce('Blocked')
+    else announce(`Moved ${dir}`)
     render()
+    return
+  }
+  if (e.key === ' ' || e.key === 'Spacebar') {
+    e.preventDefault()
+    recallAction()
     return
   }
   if (e.key === 'u' || e.key === 'U') {
