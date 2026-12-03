@@ -39,5 +39,5 @@ Keep src/core pure (no DOM): export createGame, step, toggleDoor, revealCue, and
 - [x] 11. Write README with how to run locally, how to test, and how to wrap src/core as an ESM plugin; verify with npm run build
 - [x] 12. Fix main.ts announcement fall-through so blocked moves always announce 'Blocked' regardless of move count
 - [x] 13. Make 'New run' persist/refresh best score and clear the announcement line
-- [ ] 14. Call persistBest() on keyboard 'u'/'r'/'n' handlers, not just arrows
+- [x] 14. Call persistBest() on keyboard 'u'/'r'/'n' handlers, not just arrows
 - [ ] 15. Announce/log silent cue reveals on step in the UI and document undo-after-finish behavior in the README

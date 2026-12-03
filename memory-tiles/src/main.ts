@@ -52,12 +52,14 @@ function render() {
   undoBtn.textContent = 'Undo (u)'
   undoBtn.addEventListener('click', () => {
     state = undo(state)
+    persistBest()
     render()
   })
   const resetBtn = document.createElement('button')
   resetBtn.textContent = 'Reset (r)'
   resetBtn.addEventListener('click', () => {
     state = reset(state)
+    persistBest()
     render()
   })
   controls.append(newBtn, nextBtn, undoBtn, resetBtn)
@@ -121,11 +123,13 @@ document.addEventListener('keydown', (e) => {
   }
   if (e.key === 'u' || e.key === 'U') {
     state = undo(state)
+    persistBest()
     render()
     return
   }
   if (e.key === 'r' || e.key === 'R') {
     state = reset(state)
+    persistBest()
     render()
     return
   }
