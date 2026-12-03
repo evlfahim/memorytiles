@@ -29,7 +29,7 @@ Keep src/core pure (no DOM): export createGame, step, toggleDoor, revealCue, and
 - [x] 1. npm create vite@latest memory-tiles -- --template vanilla-ts && cd memory-tiles && npm install && npm install -D vitest
 - [x] 2. Add vitest config and a smoke test: npm test -- --run
 - [x] 3. Create src/core/types.ts and src/core/levels.ts with seeded level generation; verify with npm test -- --run
-- [ ] 4. Implement src/core/game.ts: grid, player path, doors, cues, reveal/reroute rules; verify with npm test -- --run
+- [x] 4. Implement src/core/game.ts: grid, player path, doors, cues, reveal/reroute rules; verify with npm test -- --run
 - [ ] 5. Add scoring and streak logic in core; verify with npm test -- --run
 - [ ] 6. Build src/ui/render.ts and src/main.ts to render the grid, path, doors, and cues in the browser; verify with npm run dev
 - [ ] 7. Add undo/reset and localStorage best-score persistence; verify with npm test -- --run
