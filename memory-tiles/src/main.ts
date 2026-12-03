@@ -35,8 +35,10 @@ function render() {
   const newBtn = document.createElement('button')
   newBtn.textContent = 'New run'
   newBtn.addEventListener('click', () => {
+    persistBest()
     levelNum = 1
     state = createGame(generateLevel(levelNum))
+    announce('')
     render()
   })
   const nextBtn = document.createElement('button')
