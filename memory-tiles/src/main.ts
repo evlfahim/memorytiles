@@ -102,11 +102,12 @@ document.addEventListener('keydown', (e) => {
   const dir = keyDir[e.key]
   if (dir) {
     e.preventDefault()
+    const movesBefore = state.moves
     state = step(state, dir)
     persistBest()
     if (state.status === 'won') announce('Level complete!')
     else if (state.status === 'lost') announce('Lost')
-    else if (state.mistakes > 0 && state.moves === 0) announce('Blocked')
+    else if (state.moves === movesBefore) announce('Blocked')
     else announce(`Moved ${dir}`)
     render()
     return

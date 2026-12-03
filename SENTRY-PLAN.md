@@ -37,7 +37,7 @@ Keep src/core pure (no DOM): export createGame, step, toggleDoor, revealCue, and
 - [x] 9. Add accessibility and keyboard controls (arrows, space, u); verify with npm run dev
 - [x] 10. Add a small README and plugin entry point: npm run build
 - [x] 11. Write README with how to run locally, how to test, and how to wrap src/core as an ESM plugin; verify with npm run build
-- [ ] 12. Fix main.ts announcement fall-through so blocked moves always announce 'Blocked' regardless of move count
+- [x] 12. Fix main.ts announcement fall-through so blocked moves always announce 'Blocked' regardless of move count
 - [ ] 13. Make 'New run' persist/refresh best score and clear the announcement line
 - [ ] 14. Call persistBest() on keyboard 'u'/'r'/'n' handlers, not just arrows
 - [ ] 15. Announce/log silent cue reveals on step in the UI and document undo-after-finish behavior in the README
