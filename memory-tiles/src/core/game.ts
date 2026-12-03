@@ -17,6 +17,9 @@ export function createGame(level: Level): GameState {
     current: { ...level.start },
     moves: 0,
     mistakes: 0,
+    score: 0,
+    streak: 0,
+    bestStreak: 0,
     status: 'playing',
   }
 }
@@ -48,6 +51,7 @@ export function revealCue(state: GameState, cueId: string): GameState {
   const cue = next.level.cues.find(c => c.id === cueId)
   if (!cue || cue.revealed) return state
   cue.revealed = true
+  next.score += 25
   // reveal matching doors
   for (const door of next.level.doors) {
     if (door.tag === cue.tag) door.open = true
@@ -76,23 +80,29 @@ export function step(state: GameState, dir: Direction): GameState {
 
   if (!inBounds(target, lvl) || isWall(lvl, target)) {
     next.mistakes += 1
+    next.streak = 0
     return next
   }
 
   const door = doorAt(lvl, target)
   if (door && !door.open) {
     next.mistakes += 1
+    next.streak = 0
     return next
   }
 
   next.current = target
   next.path.push({ ...target })
   next.moves += 1
+  next.streak += 1
+  if (next.streak > next.bestStreak) next.bestStreak = next.streak
+  next.score += 10 + next.streak * 2
 
   // stepping on a cue reveals it (and its matching doors)
   const cue = cueAt(lvl, target)
   if (cue && !cue.revealed) {
     cue.revealed = true
+    next.score += 25
     for (const d2 of lvl.doors) {
       if (d2.tag === cue.tag) d2.open = true
     }
@@ -100,8 +110,17 @@ export function step(state: GameState, dir: Direction): GameState {
 
   if (target.x === lvl.goal.x && target.y === lvl.goal.y) {
     next.status = 'won'
+    next.score += 100 + next.streak * 5
   }
   return next
+}
+
+export function score(state: GameState): number {
+  return state.score
+}
+
+export function streak(state: GameState): number {
+  return state.streak
 }
 
 export function isGoal(state: GameState): boolean {

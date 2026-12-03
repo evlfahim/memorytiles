@@ -39,5 +39,8 @@ export interface GameState {
   current: Vec2
   moves: number
   mistakes: number
+  score: number
+  streak: number
+  bestStreak: number
   status: 'playing' | 'won' | 'lost'
 }
